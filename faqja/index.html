@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubbo Creators</title>
+<meta name="description" content="Rrjeti i prindërve krijues që prodhon video autentike për markat që flasin me familjet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
+<style>
+/* Layout idea: a navy "screen" world where vertical 9:16 phone clips carry the story; cream panels for reading; one sunny yellow for action. */
+:root{
+  --navy:#1F2A44; --navy-2:#2A3757; --cream:#FBF7F0; --paper:#FFFDF9;
+  --sun:#FFD166; --coral:#E8553A; --coral-dark:#B83A22;
+  --ink:#1F2A44; --muted:#4F5A70; --soft:#C9D2E3; --line:#EADFCF;
+  --display:'Fredoka','Trebuchet MS',sans-serif;
+  --body:'Nunito Sans','Segoe UI',Arial,sans-serif;
+  --r:28px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-dark)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:18px;text-decoration:none;border-radius:999px;padding:14px 28px;transition:transform .15s ease, background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-sun{background:var(--sun);color:var(--navy)}
+.btn-ghost{border:2px solid rgba(255,255,255,.35);color:var(--cream)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-navy{background:var(--navy);color:var(--cream)}
+
+/* Nav */
+header{background:var(--navy);color:var(--cream)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0}
+.logo{font-family:var(--display);font-weight:700;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:18px -6px 0 -3px var(--sun)}
+.links{display:flex;gap:28px;font-weight:700;font-size:16px}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--cream)}
+
+/* Hero */
+.hero{background:var(--navy);color:var(--cream);padding:48px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero .eyebrow{color:var(--sun)}
+.hero h1{font-size:clamp(44px,6vw,76px);margin:16px 0 24px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero .lead{font-size:20px;color:var(--soft);max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero small{display:block;margin-top:18px;color:var(--soft);font-size:15px}
+
+.phones{position:relative;height:500px}
+.phone{position:absolute;width:220px;aspect-ratio:9/16;border-radius:30px;border:6px solid #0E1528;overflow:hidden;box-shadow:0 30px 60px rgba(5,10,25,.45);display:flex;flex-direction:column;justify-content:space-between;padding:16px;animation:float 6s ease-in-out infinite}
+.phone:nth-child(1){left:2%;top:60px;transform:rotate(-7deg);background:radial-gradient(circle at 30% 30%,#F7A58F 0,#E8553A 55%,#B83A22 100%)}
+.phone:nth-child(2){left:33%;top:0;z-index:2;background:radial-gradient(circle at 70% 25%,#FFE6A3 0,#FFD166 45%,#E0A92E 100%);animation-delay:-2s}
+.phone:nth-child(3){left:64%;top:80px;transform:rotate(6deg);background:radial-gradient(circle at 40% 35%,#6F86C2 0,#3A4870 60%,#26304D 100%);animation-delay:-4s}
+@keyframes float{50%{translate:0 -12px}}
+.rec{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#fff;letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.rec b{display:inline-flex;align-items:center;gap:6px}
+.rec b::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF3B30;animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+.cap{background:rgba(255,253,249,.94);color:var(--navy);border-radius:16px;padding:12px 14px;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.25}
+.cap span{display:block;font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* Audience strip */
+.strip{background:var(--sun);color:var(--navy);padding:18px 0;font-weight:800;font-size:16px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center}
+.strip span{opacity:.75;font-weight:700}
+
+/* Sections */
+section{padding:96px 0}
+.head{max-width:720px;margin-bottom:48px}
+.head h2{font-size:clamp(34px,4.2vw,52px);margin-top:12px}
+.head p{margin-top:16px;color:var(--muted);font-size:19px}
+
+.quote{background:var(--paper);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.quote .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.quote blockquote{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(36px,4.6vw,60px);line-height:1.08;text-wrap:balance}
+.quote blockquote mark{background:linear-gradient(transparent 62%,var(--sun) 62%);color:inherit}
+.pains{display:grid;gap:18px}
+.pain{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.pain .x{width:44px;height:44px;border-radius:50%;background:#FBE3DC;color:var(--coral-dark);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px}
+.pain h3{font-size:20px;margin-bottom:4px}
+.pain p{color:var(--muted);font-size:16px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:28px}
+.step::before{counter-increment:s;content:counter(s);display:block;font-family:var(--display);font-weight:600;font-size:48px;color:var(--coral);line-height:1;margin-bottom:18px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:16px}
+
+.dark{background:var(--navy);color:var(--cream)}
+.dark .eyebrow{color:var(--sun)}
+.dark .head p{color:var(--soft)}
+.formats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.fmt{aspect-ratio:9/16;border-radius:22px;background:var(--navy-2);border:2px solid #3A4870;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.fmt .len{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--sun)}
+.fmt h3{font-size:20px;margin-bottom:8px}
+.fmt p{font-size:14px;color:var(--soft);line-height:1.45}
+
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why div{border-top:4px solid var(--navy);padding-top:20px}
+.why div:first-child{border-color:var(--coral)}
+.why h3{font-size:24px;margin-bottom:10px}
+.why p{color:var(--muted)}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:14px}
+.plan.hot{background:var(--navy);color:var(--cream);border-color:var(--navy);position:relative}
+.plan.hot .tag{position:absolute;top:-14px;left:32px;background:var(--sun);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 14px}
+.plan h3{font-size:26px}
+.price{font-family:var(--display);font-weight:600;font-size:34px;color:var(--coral-dark);font-variant-numeric:tabular-nums}
+.plan.hot .price{color:var(--sun)}
+.price small{font-family:var(--body);font-size:15px;font-weight:700;color:var(--muted)}
+.plan.hot .price small{color:var(--soft)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;flex:1}
+.plan li{padding-left:26px;position:relative;font-size:16px}
+.plan li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.plan.hot li::before{background:var(--sun)}
+.plan .btn{justify-content:center}
+.note{margin-top:20px;color:var(--muted);font-size:15px}
+.extras{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.extras span{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+
+.safety .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{display:grid;grid-template-columns:40px 1fr;gap:12px;color:var(--soft)}
+.rules li::before{counter-increment:r;content:"0" counter(r);font-family:var(--display);font-weight:600;color:var(--sun);font-size:20px}
+
+.parents .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.perks{display:grid;gap:14px;margin:28px 0 32px}
+.perk{display:flex;gap:14px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 18px;font-weight:700}
+.perk b{font-family:var(--display);font-size:22px;color:var(--coral-dark);min-width:40px}
+.card-sun{background:var(--sun);border-radius:var(--r);padding:40px}
+.card-sun h3{font-size:30px;margin-bottom:14px}
+.card-sun ol{margin:0 0 28px;padding-left:22px;display:grid;gap:8px;font-weight:700}
+
+.faq{max-width:820px}
+details{border-bottom:2px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:21px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--coral);font-size:26px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin-top:12px;color:var(--muted)}
+
+.contact{background:var(--navy);color:var(--cream);text-align:left}
+.contact .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.contact h2{font-size:clamp(36px,4.6vw,58px)}
+.contact h2 em{font-style:normal;color:var(--sun)}
+.contact p{color:var(--soft);margin-top:16px;font-size:19px}
+.contact dl{margin:0;display:grid;gap:16px;background:var(--navy-2);border-radius:var(--r);padding:32px}
+.contact dt{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
+.contact dd{margin:2px 0 0;font-family:var(--display);font-size:22px}
+footer{background:#161F35;color:var(--soft);font-size:15px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (max-width:980px){
+  .links{display:none}
+  .hero .wrap,.quote .wrap,.safety .wrap,.parents .wrap,.contact .wrap{grid-template-columns:1fr}
+  .phones{height:440px;max-width:560px}
+  .steps{grid-template-columns:1fr 1fr}
+  .formats{grid-template-columns:repeat(3,1fr)}
+  .plans,.why{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  section{padding:68px 0}
+  .phones{height:380px}
+  .phone{width:170px}
+  .phone:nth-child(2){left:28%}
+  .phone:nth-child(3){left:52%}
+  .steps,.rules{grid-template-columns:1fr}
+  .formats{grid-template-columns:1fr 1fr}
+  .plan,.card-sun,.contact dl{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Navigimi kryesor">
+      <a class="logo" href="#top"><i aria-hidden="true"></i>Bubbo Creators</a>
+      <div class="links">
+        <a href="#si-funksionon">Si funksionon</a>
+        <a href="#formatet">Formatet</a>
+        <a href="#paketat">Paketat</a>
+        <a href="#prinderit">Për prindërit</a>
+      </div>
+      <a class="btn btn-sun" href="#kontakt">Kërko ofertë</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Nga ekipi i Mr. Bubbo</p>
+      <h1>Prindër të vërtetë. <em>Video që shesin.</em></h1>
+      <p class="lead">Bubbo Creators është rrjeti i prindërve që filmojnë video të shkurtra dhe të sinqerta me produktet tuaja, në shtëpitë e tyre dhe në jetën e përditshme. Ne kujdesemi për gjithçka tjetër.</p>
+      <div class="ctas">
+        <a class="btn btn-sun" href="#kontakt">Fillo me paketën Provë</a>
+        <a class="btn btn-ghost" href="#prinderit">Je prind? Apliko</a>
+      </div>
+      <small>5 video për fillim, pa angazhim afatgjatë.</small>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone">
+        <div class="rec"><b>REC</b><span>0:03</span></div>
+        <p class="cap">„Nuk e dija që më duhej kjo derisa e provova…”<span>Hapja e pakos</span></p>
+      </div>
+      <div class="phone">
+        <div class="rec"><b>REC</b><span>0:12</span></div>
+        <p class="cap">„Kjo më shpëtoi mëngjeset.”<span>Një ditë me ne</span></p>
+      </div>
+      <div class="phone">
+        <div class="rec"><b>REC</b><span>0:27</span></div>
+        <p class="cap">„3 gjëra që do të doja t’i dija kur u bëra prind…”<span>Tre arsye</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Për markat që flasin me familjet:</span>
+    produkte për fëmijë · ushqime · farmaci · kozmetikë · supermarkete · banka · telekom
+  </div>
+</div>
+
+<section class="quote" aria-labelledby="ideja">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" id="ideja">Ideja</p>
+      <blockquote>Prindërit u besojnë <mark>prindërve të tjerë</mark>.</blockquote>
+    </div>
+    <div class="pains">
+      <div class="pain"><span class="x" aria-hidden="true">1</span><div><h3>Reklamat klasike kapërcehen</h3><p>Video që duket si reklamë humbet vëmendjen në sekondat e para.</p></div></div>
+      <div class="pain"><span class="x" aria-hidden="true">2</span><div><h3>Përmbajtja e bërë me AI nuk bind</h3><p>Kur bëhet fjalë për fëmijët, prindërit duan fytyra dhe zëra të vërtetë.</p></div></div>
+      <div class="pain"><span class="x" aria-hidden="true">3</span><div><h3>Influencerët kushtojnë shumë</h3><p>Pak video, çmime të larta, dhe audienca e di që janë të paguar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="si-funksionon">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Si funksionon</p>
+      <h2>Nga produkti te videot gati, në tri javë</h2>
+      <p>Ju nuk merreni me gjetjen e krijuesve, me kontratat apo me montazhin.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Ju dërgoni produktin</h3><p>Dhe na tregoni mesazhin kryesor që doni të përcillni.</p></div>
+      <div class="step"><h3>Ne zgjedhim prindërit</h3><p>Sipas moshës së fëmijëve, qytetit dhe stilit që i përshtatet markës suaj.</p></div>
+      <div class="step"><h3>Prindërit filmojnë</h3><p>Në shtëpitë e tyre, sipas udhëzuesit tonë, në jetën reale.</p></div>
+      <div class="step"><h3>Ju merrni video gati</h3><p>Të kontrolluara dhe të montuara, për reklama, rrjete sociale dhe faqen tuaj.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="formatet">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Formatet</p>
+      <h2>Gjashtë formate vertikale që funksionojnë</h2>
+      <p>Të gjitha filmohen 9:16, 15 deri në 45 sekonda, gati për Instagram, TikTok dhe Facebook.</p>
+    </div>
+    <div class="formats">
+      <div class="fmt"><span class="len">15–30 SEK</span><div><h3>Hapja e pakos</h3><p>Reagimi i parë i vërtetë ndaj produktit.</p></div></div>
+      <div class="fmt"><span class="len">30–45 SEK</span><div><h3>Një ditë me ne</h3><p>Produkti në rutinën reale të familjes.</p></div></div>
+      <div class="fmt"><span class="len">15–30 SEK</span><div><h3>Para dhe pas</h3><p>Problemi i përditshëm dhe zgjidhja.</p></div></div>
+      <div class="fmt"><span class="len">20–40 SEK</span><div><h3>Tre arsye</h3><p>Pse prindi e zgjodhi dhe e rekomandon.</p></div></div>
+      <div class="fmt"><span class="len">10–20 SEK</span><div><h3>Reagimi i fëmijës</h3><p>Vetëm me pëlqimin e të dy prindërve.</p></div></div>
+      <div class="fmt"><span class="len">20–45 SEK</span><div><h3>Pyetje dhe përgjigje</h3><p>Përgjigje të sinqerta për pyetjet e prindërve.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Pse ne</p>
+      <h2>E kemi provuar te marka jonë</h2>
+    </div>
+    <div class="why">
+      <div><h3>Mr. Bubbo si laborator</h3><p>Çdo format e testojmë fillimisht te marka jonë e produkteve për fëmijë, me reklama dhe shitje reale.</p></div>
+      <div><h3>Agjenci marketingu</h3><p>Strategji, montazh dhe menaxhim reklamash nën të njëjtin çati.</p></div>
+      <div><h3>Prindër të vërtetë</h3><p>Krijuesit tanë janë prindër dhe klientë realë, jo aktorë apo influencerë.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="paketat" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Paketat</p>
+      <h2>Zgjidhni ritmin tuaj</h2>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Provë</h3>
+        <p class="price">350–500 € <small>njëherë</small></p>
+        <ul><li>5 video</li><li>3 prindër krijues</li><li>Të drejta përdorimi për reklama</li></ul>
+        <a class="btn btn-navy" href="#kontakt">Fillo provën</a>
+      </div>
+      <div class="plan hot">
+        <span class="tag">Më e zgjedhura</span>
+        <h3>Rritje</h3>
+        <p class="price">1.000–1.500 € <small>/ muaj</small></p>
+        <ul><li>15 video në muaj</li><li>Variante të ndryshme hapjeje për testim</li><li>Prindër të rinj çdo muaj</li></ul>
+        <a class="btn btn-sun" href="#kontakt">Kërko ofertë</a>
+      </div>
+      <div class="plan">
+        <h3>Fushatë e plotë</h3>
+        <p class="price">nga 2.500 € <small>/ muaj</small></p>
+        <ul><li>30 video në muaj</li><li>Menaxhim i reklamave</li><li>Raport mujor i rezultateve</li></ul>
+        <a class="btn btn-navy" href="#kontakt">Kërko ofertë</a>
+      </div>
+    </div>
+    <div class="extras" aria-label="Shërbime shtesë">
+      <span>+ Të drejta të zgjatura për 12 muaj</span>
+      <span>+ Reklama nga profili i krijuesit</span>
+      <span>+ Paneli i Prindërve: testoni produkte para lansimit</span>
+    </div>
+    <p class="note">Çmimi përfundimtar caktohet sipas produktit dhe të drejtave të përdorimit.</p>
+  </div>
+</section>
+
+<section class="dark safety">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <p class="eyebrow">Siguria</p>
+      <h2>Fëmijët vijnë të parët</h2>
+      <p>Çdo video me fëmijë ndjek rregulla të qarta, që mbrojnë familjet dhe markën tuaj.</p>
+    </div>
+    <ol class="rules">
+      <li>Pëlqim me shkrim nga të dy prindërit</li>
+      <li>Asnjë emër fëmije, shkollë apo vendndodhje</li>
+      <li>Mundësi për video pa fytyrën e fëmijës</li>
+      <li>Asnjë fëmijë nuk detyrohet të marrë pjesë</li>
+      <li>Kontroll i çdo videoje para dorëzimit</li>
+      <li>Respektim i ligjit për mbrojtjen e të dhënave</li>
+    </ol>
+  </div>
+</section>
+
+<section class="parents" id="prinderit">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Për prindërit</p>
+      <h2 style="font-size:clamp(34px,4.2vw,52px);margin-top:12px">Je prind? Bëhu krijues Bubbo.</h2>
+      <p style="margin-top:16px;color:var(--muted);font-size:19px">Nuk ka nevojë të jesh influencer ose të kesh shumë ndjekës. Mjafton të jesh vetvetja.</p>
+      <div class="perks">
+        <div class="perk"><b>🎁</b>Produkte falas për familjen</div>
+        <div class="perk"><b>€</b>Pagesë për çdo video të aprovuar</div>
+        <div class="perk"><b>📱</b>Vetëm telefoni dhe 15–20 minuta</div>
+      </div>
+    </div>
+    <div class="card-sun">
+      <h3>Si të aplikosh</h3>
+      <ol>
+        <li>Plotëso formularin e shkurtër (2 minuta)</li>
+        <li>Ngarko një video 15–30 sekonda ku prezantohesh</li>
+        <li>Të kontaktojmë brenda një jave</li>
+      </ol>
+      <a class="btn btn-navy" href="#kontakt">Apliko tani</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap faq">
+    <div class="head" style="margin-bottom:16px">
+      <p class="eyebrow">Pyetje të shpeshta</p>
+      <h2>Para se të filloni</h2>
+    </div>
+    <details>
+      <summary>Kujt i përkasin videot?</summary>
+      <p>Me çdo paketë merrni të drejtën t’i përdorni videot në rrjetet sociale dhe në reklama. Afati standard caktohet në kontratë dhe mund të zgjatet si shërbim shtesë.</p>
+    </details>
+    <details>
+      <summary>A mund t’i zgjedhim vetë prindërit?</summary>
+      <p>Po. Ju propozojmë krijuesit sipas markës suaj dhe ju vendosni bashkë me ne.</p>
+    </details>
+    <details>
+      <summary>Po nëse një video nuk na pëlqen?</summary>
+      <p>Çdo video kontrollohet nga ne para dorëzimit. Nëse nuk përputhet me brief-in, e rifilmojmë.</p>
+    </details>
+    <details>
+      <summary>A punoni edhe me marka jashtë Shqipërisë?</summary>
+      <p>Po. Kemi prindër krijues edhe në diasporë, për markat që duan të arrijnë familjet shqiptare kudo.</p>
+    </details>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Hapi i parë</p>
+      <h2>Cilin produkt do ta <em>testonit të parin?</em></h2>
+      <p>Na shkruani dhe ju dërgojmë ofertën për paketën Provë brenda 24 orëve. Prindërit që duan të aplikojnë mund të na shkruajnë në të njëjtat kontakte.</p>
+    </div>
+    <dl>
+      <div><dt>Telefon / WhatsApp</dt><dd>[numri]</dd></div>
+      <div><dt>Email</dt><dd>[email]</dd></div>
+      <div><dt>Instagram</dt><dd>[@bubbocreators]</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Bubbo Creators · Pjesë e familjes Mr. Bubbo</span>
+    <span>Prindër të vërtetë. Video që shesin.</span>
+  </div>
+</footer>
+
+</body>
+</html>
