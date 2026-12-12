@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 
@@ -31,13 +32,14 @@
   <div class="wrap">
     <nav aria-label="Navigimi kryesor">
       <a class="logo" href="#top"><i aria-hidden="true"></i>Bubbo Creators</a>
-      <div class="links">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menuja">☰</button>
+      <div class="links" id="menu">
         <a href="#si-funksionon">Si funksionon</a>
         <a href="#formatet">Formatet</a>
         <a href="#paketat">Paketat</a>
         <a href="#prinderit">Për prindërit</a>
       </div>
-      <a class="btn btn-sun" href="#kontakt">Kërko ofertë</a>
+      <a class="btn btn-sun nav-cta" href="#kontakt">Kërko ofertë</a>
     </nav>
   </div>
 </header>

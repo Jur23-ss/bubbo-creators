@@ -32,6 +32,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:24px;paddi
 .links{display:flex;gap:28px;font-weight:700;font-size:16px}
 .links a{text-decoration:none;color:var(--soft)}
 .links a:hover{color:var(--cream)}
+.menu-btn{display:none}
 
 /* Hero */
 .hero{background:var(--navy);color:var(--cream);padding:48px 0 96px;overflow:hidden}
@@ -158,7 +159,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .updated{font-size:15px}
 
 @media (max-width:980px){
-  .links{display:none}
+  nav{position:relative}
+  .menu-btn{display:block;margin-left:auto;background:none;border:2px solid rgba(255,255,255,.35);border-radius:14px;color:var(--cream);font-size:24px;line-height:1;padding:10px 14px;cursor:pointer}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;z-index:10;flex-direction:column;gap:0;background:var(--navy-2);border-radius:20px;padding:8px}
+  .links.open{display:flex}
+  .links a{padding:14px 16px;border-radius:12px}
   .hero .wrap,.quote .wrap,.safety .wrap,.parents .wrap,.contact .wrap{grid-template-columns:1fr}
   .phones{height:440px;max-width:560px}
   .steps{grid-template-columns:1fr 1fr}
@@ -167,6 +172,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 }
 @media (max-width:560px){
   body{font-size:17px}
+  .nav-cta{display:none}
   section{padding:68px 0}
   .phones{height:380px}
   .phone{width:170px}
