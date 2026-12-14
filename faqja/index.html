@@ -250,13 +250,32 @@
     <div>
       <p class="eyebrow">Hapi i parë</p>
       <h2>Cilin produkt do ta <em>testonit të parin?</em></h2>
-      <p>Na shkruani dhe ju dërgojmë ofertën për paketën Provë brenda 24 orëve.</p>
+      <p>Plotësoni formularin dhe ju dërgojmë ofertën brenda 24 orëve.</p>
+      <!-- TODO when the owner sends them: add WhatsApp, email and Instagram here -->
     </div>
-    <dl>
-      <div><dt>Telefon / WhatsApp</dt><dd>[numri]</dd></div>
-      <div><dt>Email</dt><dd>[email]</dd></div>
-      <div><dt>Instagram</dt><dd>[@bubbocreators]</dd></div>
-    </dl>
+    <form class="quote-form" name="oferta" method="POST" action="/faleminderit" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="oferta">
+      <p hidden><label>Mos e plotësoni këtë fushë: <input name="bot-field"></label></p>
+      <div class="row">
+        <label>Emri *<input type="text" name="emri" autocomplete="name" required></label>
+        <label>Marka / kompania *<input type="text" name="marka" autocomplete="organization" required></label>
+      </div>
+      <div class="row">
+        <label>Email *<input type="email" name="email" autocomplete="email" required></label>
+        <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+      </div>
+      <label>Paketa
+        <select name="paketa">
+          <option>Provë (5 video)</option>
+          <option>Rritje (15 video / muaj)</option>
+          <option>Fushatë e plotë (30 video / muaj)</option>
+          <option>Nuk jam i sigurt ende</option>
+        </select>
+      </label>
+      <label>Cili produkt?<textarea name="mesazhi" rows="3" placeholder="P.sh. shishe për bebe, lansim në mars"></textarea></label>
+      <button class="btn btn-sun" type="submit">Dërgo kërkesën</button>
+      <p class="form-note">Duke dërguar, pranoni <a href="privatesia.html">politikën e privatësisë</a>.</p>
+    </form>
   </div>
 </section>
 

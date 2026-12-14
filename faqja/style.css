@@ -146,6 +146,17 @@ details p{margin-top:12px;color:var(--muted)}
 .contact dl{margin:0;display:grid;gap:16px;background:var(--navy-2);border-radius:var(--r);padding:32px}
 .contact dt{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
 .contact dd{margin:2px 0 0;font-family:var(--display);font-size:22px}
+
+/* Brand quote form */
+.quote-form{display:grid;gap:16px;background:var(--navy-2);border-radius:var(--r);padding:32px}
+.quote-form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.quote-form label{display:grid;gap:6px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
+.quote-form input,.quote-form select,.quote-form textarea{width:100%;font:inherit;font-size:17px;font-weight:400;letter-spacing:normal;text-transform:none;color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:14px;padding:12px 14px}
+.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{outline:none;border-color:var(--sun)}
+.quote-form textarea{resize:vertical}
+.quote-form .btn{justify-content:center;border:0;cursor:pointer}
+.contact .form-note{margin:0;font-size:14px}
+.form-note a{color:var(--cream)}
 footer{background:#161F35;color:var(--soft);font-size:15px;padding:28px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
@@ -180,7 +191,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .phone:nth-child(3){left:52%}
   .steps,.rules{grid-template-columns:1fr}
   .formats{grid-template-columns:1fr 1fr}
-  .plan,.card-sun,.contact dl{padding:26px}
+  .plan,.card-sun,.contact dl,.quote-form{padding:26px}
+  .quote-form .row{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before{animation:none !important;transition:none !important}
