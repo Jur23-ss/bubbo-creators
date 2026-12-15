@@ -70,8 +70,8 @@ section{padding:96px 0}
 
 .quote{background:var(--paper);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
 .quote .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
-.quote blockquote{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(36px,4.6vw,60px);line-height:1.08;text-wrap:balance}
-.quote blockquote mark{background:linear-gradient(transparent 62%,var(--sun) 62%);color:inherit}
+.quote h2{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(36px,4.6vw,60px);line-height:1.08;text-wrap:balance}
+.quote h2 mark{background:linear-gradient(transparent 62%,var(--sun) 62%);color:inherit}
 .pains{display:grid;gap:18px}
 .pain{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
 .pain .x{width:44px;height:44px;border-radius:50%;background:#FBE3DC;color:var(--coral-dark);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px}

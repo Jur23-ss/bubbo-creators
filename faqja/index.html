@@ -22,7 +22,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
+<!-- Fonts load without blocking the page; text shows first in a system font -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 <!-- Cloudflare Web Analytics (anonymous, no cookies) -->
@@ -86,7 +88,7 @@
   <div class="wrap">
     <div>
       <p class="eyebrow" id="ideja">Ideja</p>
-      <blockquote>Prindërit u besojnë <mark>prindërve të tjerë</mark>.</blockquote>
+      <h2>Prindërit u besojnë <mark>prindërve të tjerë</mark>.</h2>
     </div>
     <div class="pains">
       <div class="pain"><span class="x" aria-hidden="true">1</span><div><h3>Reklamat klasike kapërcehen</h3><p>Video që duket si reklamë humbet vëmendjen në sekondat e para.</p></div></div>
